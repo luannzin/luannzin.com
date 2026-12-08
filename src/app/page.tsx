@@ -26,7 +26,7 @@ import { PostRow } from "@/components/post-row";
 import { setLocale, translations } from "@/i18n/generated";
 import { bezel, enter, underline } from "@/lib/classes";
 import { home, JsonLd } from "@/lib/json-ld";
-import { alternates, profiles, site } from "@/lib/site";
+import { alternates, localized, openGraph, profiles, site } from "@/lib/site";
 import { getPosts } from "@/lib/writing";
 
 type Icon = ComponentType<SVGProps<SVGSVGElement>>;
@@ -40,6 +40,14 @@ export async function generateMetadata(): Promise<Metadata> {
       "text/markdown": "/index.md",
       "application/rss+xml": "/feed.xml",
     }),
+    openGraph: {
+      ...openGraph,
+      locale: t.app.meta.ogLocale,
+      type: "website",
+      url: localized("/", locale),
+      title: "Luan Fabri",
+      description: t.app.meta.description,
+    },
   };
 }
 

@@ -17,7 +17,8 @@
 - `og.tsx`: share images through `next/og` (`homeImage`, `postImage`); reads the Inter TTFs and `src/assets/avatar.jpg`
 - `json-ld.tsx`: schema.org graph (`home(locale)`: the site, his profile page and Person, the lines as `SoftwareApplication`s by their sites' `<origin>/#app` @ids, echo and better-intl; `article(post, locale, translated)`: the post, `about` its line's app @id) and `JsonLd`. The Person's `@id` (`https://www.luannzin.com/#person`) is also the author on every line's site (`luannzin/lines`, Sightline's `index.html`); keep it stable
 - `site.ts`: `site` origin (the www host), `profiles`, `email` (CV only), `cvPdf` (the CV PDF paths, kept in step with `scripts/cv-pdf.mjs`), shared `openGraph`, `localized` (a path's `/pt` address) and `alternates` (a page's canonical and hreflang), `markdownTwin` (the markdown twins' response)
-- `locale.ts`: `changeLocale` server action; from a `/pt` address, leaving Portuguese redirects to the same page without `/pt` (read from the referer)
+- `locale.ts`: `changeLocale` server action; choosing Portuguese on a bare address redirects to the same page under `/pt`, and leaving Portuguese there redirects back, both read from the referer
+- `pt-redirect.ts`: `wantsPortuguese(cookie, acceptLanguage)`, the proxy's decision; `pt-redirect.check.ts` is its check (`bun src/lib/pt-redirect.check.ts`)
 - `theme.ts`: the themes in the dock's order and the `Theme` type; shared by the layout's `ThemeProvider`, the dock and the orb
 - `classes.ts`: shared class tokens `enter`, `bezel`, `press`, `underline` (named in `DESIGN.md`)
 - `utils.ts` (`cn` re-export), `segmented-control.ts` (ui kit only)

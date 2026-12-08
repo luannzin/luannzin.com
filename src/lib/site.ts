@@ -51,6 +51,6 @@ export const markdownTwin = (text: string, page: string) =>
   new Response(text, {
     headers: {
       "Content-Type": "text/plain; charset=utf-8",
-      Link: `<${site}${page}>; rel="canonical"`,
+      Link: `<${`${site}${page}`.replace(/\/$/, "")}>; rel="canonical"`,
     },
   });

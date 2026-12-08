@@ -18,9 +18,9 @@ const mono = Geist_Mono({
   preload: false,
 });
 
-// The language comes from the request (the `locale` cookie, else
-// Accept-Language), so every page renders per request: there is no static
-// shell to validate.
+// The language comes from the locale cookie (src/proxy.ts sends a Portuguese
+// browser to /pt before this renders), so every page renders per request:
+// there is no static shell to validate.
 export const instant = false;
 
 // Canonicals and the markdown alternates are set by each page: a child's
