@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { ComponentType, ReactNode, SVGProps } from "react";
 import { seeds } from "@/app/projects/seeded-scenes/seeds";
 import avatar from "@/assets/avatar.jpg";
+import axopromoLogo from "@/assets/axopromo.png";
 import echoLogo from "@/assets/echo.png";
 import desklineMark from "@/assets/lines/deskline.png";
 import sightlineMark from "@/assets/lines/sightline.png";
@@ -72,6 +73,20 @@ export default async function Home() {
     },
   ];
   const projects = [
+    {
+      name: "axopromo",
+      blurb: copy.axopromo,
+      href: "https://axopromo.com",
+      mark: (
+        <Image
+          src={axopromoLogo}
+          alt=""
+          width={44}
+          height={44}
+          className="rounded-[10px] outline -outline-offset-1 outline-black/10 dark:outline-white/10"
+        />
+      ),
+    },
     {
       name: "echo",
       blurb: copy.echo,

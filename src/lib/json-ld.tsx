@@ -72,6 +72,12 @@ export function home(locale: Locale) {
       line("https://deskline.luannzin.com", "Deskline", t.deskline),
       line("https://sightline.luannzin.com", "Sightline", t.sightline),
       {
+        "@type": "WebApplication",
+        name: "axopromo",
+        url: "https://axopromo.com",
+        author: person,
+      },
+      {
         "@type": "SoftwareApplication",
         name: "echo",
         url: "https://useecho.dev",

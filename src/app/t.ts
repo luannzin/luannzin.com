@@ -53,6 +53,10 @@ export default {
       pt: "Sua tela num link, ao vivo no navegador e com som",
     },
     projects: { en: "Projects", pt: "Projetos" },
+    axopromo: {
+      en: "Today’s supermarket deals in Jaú, in one daily feed",
+      pt: "As promoções do dia nos mercados de Jaú, num feed só",
+    },
     echo: {
       en: "The note taker that learns with you",
       pt: "O app de notas que aprende com você",
