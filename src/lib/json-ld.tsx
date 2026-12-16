@@ -71,6 +71,7 @@ export function home(locale: Locale) {
       },
       line("https://deskline.luannzin.com", "Deskline", t.deskline),
       line("https://sightline.luannzin.com", "Sightline", t.sightline),
+      line("https://slideline.luannzin.com", "Slideline", t.slideline),
       {
         "@type": "WebApplication",
         name: "axopromo",

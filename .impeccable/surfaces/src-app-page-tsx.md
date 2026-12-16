@@ -17,7 +17,7 @@ THESIS: A single quiet column where the copy and the real work carry the page, t
 
 OWN-WORLD: Near-black neutral ground (coss dark tokens), three text tiers (foreground, foreground/70, muted), Inter at 16px, hairline underlines on links, 1.5px Central Icons in currentColor, 44px rounded project tiles with a faint ring. No accent color.
 
-STORY: Visitor sees a face and a name, reads two short paragraphs about what Luan builds and where, then meets the lines (Deskline, Sightline) as night tiles that wake under the pointer, opens one, or goes on to the projects, writing, or the GitHub/X/LinkedIn inline links.
+STORY: Visitor sees a face and a name, reads two short paragraphs about what Luan builds and where, then meets the lines (Deskline, Sightline, Slideline) as night tiles that wake under the pointer, opens one, or goes on to the projects, writing, or the GitHub/X/LinkedIn inline links.
 
 FIRST VIEWPORT: 576px column, top-left aligned, ~112px from top on desktop. Avatar 40px beside name/role, bio 32px below, the Lines heading ~80px below the bio, its two night tiles visible without scrolling on desktop.
 

@@ -5,8 +5,8 @@ export default {
       pt: "Luan Fabri · Engenheiro front-end",
     },
     description: {
-      en: "Front-end engineer at Loopscape, building ERPs with React and Next.js. I also make Deskline and Sightline, apps that only need a code or a link.",
-      pt: "Engenheiro front-end na Loopscape, construindo ERPs com React e Next.js. Também faço o Deskline e o Sightline, apps que só precisam de um código ou de um link.",
+      en: "Front-end engineer at Loopscape, building ERPs with React and Next.js. I also make Deskline, Sightline and Slideline, apps that only need a code or a link.",
+      pt: "Engenheiro front-end na Loopscape, construindo ERPs com React e Next.js. Também faço o Deskline, o Sightline e o Slideline, apps que só precisam de um código ou de um link.",
     },
     ogLocale: { en: "en_US", pt: "pt_BR" },
   },
@@ -51,6 +51,10 @@ export default {
     sightline: {
       en: "Your screen as a link, live in the browser with sound",
       pt: "Sua tela num link, ao vivo no navegador e com som",
+    },
+    slideline: {
+      en: "Any deck full screen, with your phone as the clicker",
+      pt: "Qualquer apresentação em tela cheia, com o celular de passador",
     },
     projects: { en: "Projects", pt: "Projetos" },
     axopromo: {

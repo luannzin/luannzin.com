@@ -8,6 +8,7 @@ import axopromoLogo from "@/assets/axopromo.png";
 import echoLogo from "@/assets/echo.png";
 import desklineMark from "@/assets/lines/deskline.png";
 import sightlineMark from "@/assets/lines/sightline.png";
+import slidelineMark from "@/assets/lines/slideline.png";
 import { AskAI } from "@/components/ask-ai";
 import { DitherStrip, Signature } from "@/components/footer-art";
 import {
@@ -70,6 +71,12 @@ export default async function Home() {
       host: "sightline.luannzin.com",
       mark: sightlineMark,
       blurb: copy.sightline,
+    },
+    {
+      name: "Slideline",
+      host: "slideline.luannzin.com",
+      mark: slidelineMark,
+      blurb: copy.slideline,
     },
   ];
   const projects = [
