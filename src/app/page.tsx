@@ -18,6 +18,7 @@ import {
   GlobeIcon,
   LinkedInIcon,
   LoopscapeIcon,
+  PlayIcon,
 } from "@/components/icons";
 import { LabRows } from "@/components/lab/rows";
 import { LiveTile } from "@/components/live-tile";
@@ -113,6 +114,12 @@ export default async function Home() {
       blurb: copy.betterIntl,
       href: "https://github.com/luannzin/better-intl",
       mark: <GlobeIcon className="size-5" />,
+    },
+    {
+      name: "airtime",
+      blurb: copy.airtime,
+      href: "https://github.com/luannzin/airtime",
+      mark: <PlayIcon className="size-5" />,
     },
     {
       name: scenes.title,

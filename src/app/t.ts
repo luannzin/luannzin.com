@@ -69,6 +69,10 @@ export default {
       en: "Typed, file-based i18n for Next.js",
       pt: "i18n tipado e baseado em arquivos pro Next.js",
     },
+    airtime: {
+      en: "An MCP server that lets Claude run your YouTube channel",
+      pt: "Um servidor MCP pro Claude tocar o seu canal do YouTube",
+    },
     askLabel: { en: "Ask about me on", pt: "Pergunte sobre mim no" },
     askPrompt: {
       en: "Tell me about Luan Fabri, the front-end engineer behind {site}",

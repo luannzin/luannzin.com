@@ -91,6 +91,13 @@ export function home(locale: Locale) {
         programmingLanguage: "TypeScript",
         author: person,
       },
+      {
+        "@type": "SoftwareSourceCode",
+        name: "airtime",
+        codeRepository: "https://github.com/luannzin/airtime",
+        programmingLanguage: "Python",
+        author: person,
+      },
     ],
   };
 }
