@@ -57,6 +57,10 @@ export default {
       pt: "Qualquer apresentação em tela cheia, com o celular de passador",
     },
     projects: { en: "Projects", pt: "Projetos" },
+    wrapped: {
+      en: "Your year on GitHub, told by its own little squares",
+      pt: "Seu ano no GitHub, contado pelos próprios quadradinhos",
+    },
     axopromo: {
       en: "Today’s supermarket deals in Jaú, in one daily feed",
       pt: "As promoções do dia nos mercados de Jaú, num feed só",

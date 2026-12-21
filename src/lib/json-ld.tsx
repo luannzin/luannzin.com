@@ -74,6 +74,12 @@ export function home(locale: Locale) {
       line("https://slideline.luannzin.com", "Slideline", t.slideline),
       {
         "@type": "WebApplication",
+        name: "GitHub Wrapped 2026",
+        url: "https://gh-wrapped-2026.vercel.app",
+        author: person,
+      },
+      {
+        "@type": "WebApplication",
         name: "axopromo",
         url: "https://axopromo.com",
         author: person,

@@ -26,6 +26,7 @@ ${home.linesLead}:
 
 ## Projects
 
+- [GitHub Wrapped 2026](https://gh-wrapped-2026.vercel.app) — ${home.wrapped}
 - [axopromo](https://axopromo.com) — ${home.axopromo}
 - [echo](https://useecho.dev) — The note taker that learns with you
 - [better-intl](https://github.com/luannzin/better-intl) — Typed, file-based i18n for Next.js

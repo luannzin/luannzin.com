@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cacheLife } from "next/cache";
 import Image from "next/image";
 import Link from "next/link";
 import type { ComponentType, ReactNode, SVGProps } from "react";
@@ -26,6 +27,7 @@ import { TextReveal } from "@/components/motion/text-reveal";
 import { NightField } from "@/components/night-field";
 import { PixelName } from "@/components/pixel-name";
 import { PostRow } from "@/components/post-row";
+import { YearGraph } from "@/components/year-graph";
 import { setLocale, translations } from "@/i18n/generated";
 import { bezel, enter, underline } from "@/lib/classes";
 import { home, JsonLd } from "@/lib/json-ld";
@@ -59,6 +61,7 @@ export default async function Home() {
   const t = translations[locale];
   const copy = t.app.home;
   const { scenes } = t.app.projects;
+  const year = await myYear();
   // the apps that only need a code or a link, each at its own subdomain
   const lines = [
     {
@@ -252,6 +255,36 @@ export default async function Home() {
           {copy.projects}
         </h2>
         <ul className="mt-4 grid gap-6">
+          <li>
+            <a
+              // the app playing Luan's year; its "Try another @" leads to theirs
+              href="https://gh-wrapped-2026.vercel.app/luannzin"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group block rounded-[14px] outline-offset-4"
+            >
+              {/* his year in the lines' night, as the app's banner draws it */}
+              <span className="relative flex aspect-[3/1] items-center overflow-hidden rounded-[10px] bg-[#110d24] pl-[5%] outline -outline-offset-1 outline-black/10 sm:aspect-[4/1] dark:outline-white/10">
+                {/* the section fades in from 600ms over 500ms */}
+                <NightField delay={1100} />
+                {/* the glow sits where the rest of the year goes; a graph's
+                    time runs left to right in any language */}
+                <span data-glow className="absolute top-[60%] right-[6%]" />
+                <span className="relative w-[86%]">
+                  {year && <YearGraph {...year} delay={1100} />}
+                </span>
+              </span>
+              <span className="mt-3 block leading-snug">
+                <span className="flex items-center gap-1 text-foreground">
+                  <span className={underline}>GitHub Wrapped 2026</span>
+                  <ArrowUpRightIcon className="size-3.5 -translate-x-0.5 translate-y-0.5 text-muted-foreground opacity-0 transition-[opacity,translate] duration-150 group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:translate-y-0 group-focus-visible:opacity-100" />
+                </span>
+                <span className="block text-pretty text-muted-foreground">
+                  {copy.wrapped}
+                </span>
+              </span>
+            </a>
+          </li>
           {projects.map(({ name, blurb, href, mark }) => {
             const external = href.startsWith("https://");
             return (
@@ -336,6 +369,26 @@ export default async function Home() {
       </footer>
     </main>
   );
+}
+
+// Luan's year as the app reads it, kept a day. Without it the tile is its
+// night alone, asked again in a few minutes.
+async function myYear() {
+  "use cache";
+  const year = await fetch(
+    "https://gh-wrapped-2026.vercel.app/api/year/luannzin",
+  )
+    .then((res) => res.json())
+    .catch(() => null);
+  if (!Array.isArray(year?.days) || !Array.isArray(year?.levels)) {
+    cacheLife("minutes");
+    return null;
+  }
+  cacheLife("days");
+  return {
+    levels: year.levels as number[],
+    peak: year.days.indexOf(Math.max(...year.days)) as number,
+  };
 }
 
 // `me` marks a profile that is also the author's, for rel="me".
