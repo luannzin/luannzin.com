@@ -13,7 +13,7 @@
 - `writing/[slug]/page.tsx`: post page (breadcrumb, header, cover, contents, article, author footer, share)
 - `lab/page.tsx`: the Lab's index: header, intro, one row per piece (`LabRows`, the home page's rows); `lab.md/route.ts` is its markdown twin
 - `lab/motion/page.tsx`: the motion, frame by frame, one section per piece of the site's motion (seeded scenes, die, hint arrow, text reveal), each a live specimen with a timing sheet from `@/components/lab`, then its write-up; `lab/motion.md/route.ts` is its twin, its piece list matching the page's
-- `cv/page.tsx`: the CV: header with contact, Download PDF and Print, a two-paragraph summary, a timeline of roles and study as a timing sheet (bars per role, playhead on today), then experience (one Loopscape entry: the roles with their dates, each a timeline target, then the work across them in `h4` groups), open source (the lines, echo, better-intl), other projects, skills, education and languages; `[data-screen]` parts stay on screen, `[data-paper]` parts only print
+- `cv/page.tsx`: the CV: header with contact, Download PDF and Print, a two-paragraph summary, a timeline of roles and study as a timing sheet (bars per role, playhead on today), then experience (one entry per Loopscape role, each a timeline target holding its own bullets), projects (axopromo, GitHub Wrapped, the lines, echo, better-intl), skills, education and languages; `[data-screen]` parts stay on screen, `[data-paper]` parts only print
 - `cv.md/route.ts`: the CV as plain markdown
 - `writing/[slug]/md/route.ts`: post as plain markdown, served at `/writing/<slug>.md`
 - `writing/[slug]/opengraph-image.tsx`: post share card; `opengraph-image.tsx`: home share card

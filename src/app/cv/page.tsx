@@ -53,15 +53,24 @@ const roles = [
   { id: "intern", from: [2023, 3] as Month, to: [2023, 6] as Month },
 ] as const;
 const study = { from: [2022, 2] as Month, to: [2024, 12] as Month };
-const groups = ["tools", "product", "church"] as const;
-const projects = ["comms", "academic"] as const;
 // on paper each prints its address after its name
-const openSource = [
+const projects = [
+  { id: "axopromo", name: "axopromo", href: "https://axopromo.com" },
+  {
+    id: "wrapped",
+    name: "GitHub Wrapped 2026",
+    href: "https://gh-wrapped-2026.vercel.app",
+  },
   { id: "deskline", name: "Deskline", href: "https://deskline.luannzin.com" },
   {
     id: "sightline",
     name: "Sightline",
     href: "https://sightline.luannzin.com",
+  },
+  {
+    id: "slideline",
+    name: "Slideline",
+    href: "https://slideline.luannzin.com",
   },
   { id: "hostline", name: "Hostline", href: "https://hostline.luannzin.com" },
   {
@@ -81,9 +90,11 @@ const skills = [
   "front",
   "back",
   "data",
+  "infra",
+  "web",
   "native",
   "ai",
-  "other",
+  "practices",
 ] as const;
 
 // "Feb 2025" / "Fev 2025", as the CV has always written it.
@@ -149,7 +160,7 @@ export default async function CV() {
         />
         <TextReveal
           as="p"
-          text={home.role}
+          text={cv.role}
           delay={0.25}
           className="text-muted-foreground"
         />
@@ -227,42 +238,29 @@ export default async function CV() {
               })),
             ]}
           />
-          {/* one employer: its roles, each a target of the timeline, then the
-              work across them by area */}
-          <div className="entry">
-            <h3>Loopscape</h3>
-            <p className="text-muted-foreground">{cv.products}</p>
-            <div className="mt-2 space-y-1">
-              {roles.map(({ id, from, to }) => (
-                <p
-                  key={id}
-                  id={id}
-                  className="flex scroll-mt-12 flex-wrap items-baseline justify-between gap-x-4"
-                >
-                  <span className="text-foreground">{cv.roles[id].title}</span>
-                  <span className="whitespace-nowrap text-muted-foreground tabular-nums">
-                    {period(from, to)}
-                  </span>
+          {/* one entry per role, each a target of the timeline and holding
+              its own work, so a parser reads title, company and dates
+              together */}
+          {roles.map(({ id, from, to }) => (
+            <div key={id} id={id} className="entry scroll-mt-12">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                <h3>{cv.roles[id].title}</h3>
+                <p className="whitespace-nowrap text-muted-foreground tabular-nums">
+                  {period(from, to)}
                 </p>
-              ))}
-            </div>
-            {groups.map((id) => (
-              <div key={id} className="mt-6">
-                <h4 className="font-medium text-foreground">
-                  {cv.groups[id].title}
-                </h4>
-                <ul className="mt-2">
-                  {bullets(cv.groups[id]).map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
               </div>
-            ))}
-          </div>
+              <p className="text-muted-foreground">Loopscape</p>
+              <ul className="mt-2">
+                {bullets(cv.roles[id]).map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
 
-          {heading("openSource")}
+          {heading("projects")}
           <ul>
-            {openSource.map(({ id, name, href }) => (
+            {projects.map(({ id, name, href }) => (
               <li key={id}>
                 <a
                   href={href}
@@ -272,16 +270,7 @@ export default async function CV() {
                 >
                   {name}
                 </a>
-                : {cv.open[id]}
-              </li>
-            ))}
-          </ul>
-
-          {heading("projects")}
-          <ul>
-            {projects.map((id) => (
-              <li key={id}>
-                <strong>{cv.projects[id].title}</strong>: {cv.projects[id].text}
+                : {cv.projects[id]}
               </li>
             ))}
           </ul>
@@ -311,11 +300,6 @@ export default async function CV() {
 
           {heading("languages")}
           <p>{cv.languages}</p>
-
-          {/* for the machines that read a printed CV */}
-          <p data-paper className="hidden">
-            {cv.keywords}
-          </p>
         </div>
       </div>
 

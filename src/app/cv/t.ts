@@ -1,23 +1,28 @@
-// The CV, on screen and on paper. Facts come from the CV of November 2026 in
-// his CV vault, with its numbers left out on purpose (user decision); the
-// phone stays off too.
+// The CV, on screen and on paper. Facts come from the CV of December 2026 in
+// his CV vault, without its numbers, the phone, the internal tools or the
+// product and partner names (his rules); the vault keeps those.
 export default {
   meta: {
     description: {
-      en: "Luan Fabri’s CV: front-end developer at Loopscape since 2023, working across the stack with React, Next.js, Node.js and Rust, plus open-source apps that need only a code or a link. Download it as a PDF or print it.",
-      pt: "Currículo do Luan Fabri: desenvolvedor front-end na Loopscape desde 2023, trabalhando no stack inteiro com React, Next.js, Node.js e Rust, e criador de apps open source que só precisam de um código ou de um link. Baixe em PDF ou imprima.",
+      en: "Luan Fabri’s CV: engineer at Loopscape since 2023, working across the stack with React, Next.js, TypeScript, Node.js and Rust, and maker of open-source apps that need only a code or a link. Download it as a PDF or print it.",
+      pt: "Currículo do Luan Fabri: engenheiro na Loopscape desde 2023, trabalhando no stack inteiro com React, Next.js, TypeScript, Node.js e Rust, e criador de apps open source que só precisam de um código ou de um link. Baixe em PDF ou imprima.",
     },
   },
   title: { en: "CV", pt: "Currículo" },
+  // the line under the name, the words a recruiter searches for
+  role: {
+    en: "Full-stack engineer | React, Next.js, TypeScript, Node.js, Rust",
+    pt: "Desenvolvedor full-stack | React, Next.js, TypeScript, Node.js, Rust",
+  },
   place: { en: "Jaú, SP, Brazil", pt: "Jaú, SP, Brasil" },
   email: { en: "Email", pt: "E-mail" },
   summary: {
-    en: "Front-end developer by title, full-stack in practice. At Loopscape since 2023, working on Loopvet, a SaaS for veterinary clinics, with React, Next.js and TypeScript on the client and Node.js, PostgreSQL, MongoDB and Rust on the server.",
-    pt: "Desenvolvedor front-end no cargo, full-stack na prática. Na Loopscape desde 2023, trabalho no Loopvet, um SaaS para clínicas veterinárias, com React, Next.js e TypeScript no front-end e Node.js, PostgreSQL, MongoDB e Rust no back-end.",
+    en: "Engineer at Loopscape since 2023, working across the stack of a SaaS for veterinary clinics: React, Next.js and TypeScript on the client; Node.js, PostgreSQL, MongoDB and Rust on the server.",
+    pt: "Na Loopscape desde 2023, trabalho em toda a stack de um SaaS para clínicas veterinárias: React, Next.js e TypeScript no front-end; Node.js, PostgreSQL, MongoDB e Rust no back-end.",
   },
   summaryMore: {
-    en: "Much of the work removes bottlenecks for other teams, from customer data imports to catching production bugs before customers call support. Also built the front end of a church management SaaS from a sister company and led its first front-end team. Outside work, created open-source apps in Rust and TypeScript that need only a code or a link, with no account and no server to run.",
-    pt: "Boa parte do trabalho tira gargalos de outras áreas, da importação de dados de clientes a bugs de produção que chegam ao time antes de o cliente ligar para o suporte. Também construí o front-end de um SaaS de gestão de igrejas de uma empresa irmã e liderei seu primeiro time de front-end. Fora do trabalho, criei apps open source em Rust e TypeScript que só precisam de um código ou de um link, sem conta e sem servidor para rodar.",
+    en: "Much of the work removes bottlenecks for other teams: data migration, production monitoring, document generation and build times. Led the first front-end team of a sister company’s SaaS. Outside work, built and runs axopromo, a deals app with its own crawlers, plus open-source peer-to-peer apps in Rust that need only a code or a link.",
+    pt: "Boa parte do trabalho tira gargalos de outras áreas: migração de dados, monitoramento de produção, geração de documentos e tempo de build. Liderei o primeiro time de front-end do SaaS de uma empresa irmã. Fora do trabalho, criei e mantenho o axopromo, um app de promoções com crawlers próprios, além de apps open source peer-to-peer em Rust que só precisam de um código ou de um link.",
   },
   download: { en: "Download PDF", pt: "Baixar PDF" },
   // what the downloaded file is called
@@ -31,22 +36,46 @@ export default {
   // in page order; the contents list follows it
   sections: {
     experience: { en: "Experience", pt: "Experiência" },
-    openSource: { en: "Open source", pt: "Open source" },
-    projects: { en: "Other projects", pt: "Outros projetos" },
+    projects: { en: "Projects", pt: "Projetos" },
     skills: { en: "Skills", pt: "Habilidades" },
     education: { en: "Education", pt: "Formação" },
     languages: { en: "Languages", pt: "Idiomas" },
   },
-  products: {
-    en: "Loopvet, a SaaS for veterinary clinics, and a church management SaaS from a sister company",
-    pt: "Loopvet, SaaS para clínicas veterinárias, e um SaaS de gestão de igrejas de uma empresa irmã",
-  },
+  // each role with its own work, b1 onward
   roles: {
     mid: {
       track: { en: "mid-level", pt: "pleno" },
       title: {
         en: "Mid-level front-end developer",
         pt: "Desenvolvedor front-end pleno",
+      },
+      b1: {
+        en: "Rewrote the PDF generation service from Fastify to Rust, with Typst embedded as the layout engine and the same payload: a single binary that renders one document per core.",
+        pt: "Reescrevi o serviço de geração de PDF de Fastify para Rust, com o Typst embutido como motor de layout e o mesmo payload: um binário único que renderiza um documento por núcleo.",
+      },
+      b2: {
+        en: "Built internal tools for data migration and production monitoring, replacing slow processes that fell to other teams. Designed the core of the migration tool and guided the junior developer who built most of its interface.",
+        pt: "Construí ferramentas internas de migração de dados e de monitoramento de produção, que substituíram processos lentos que ficavam com outras áreas. Projetei o núcleo da ferramenta de migração e orientei o desenvolvedor júnior que construiu a maior parte da interface.",
+      },
+      b3: {
+        en: "Trained a small machine learning model (PyTorch) to flag anomalies in production traffic, so production bugs reach the team before customers call support.",
+        pt: "Treinei um modelo pequeno de machine learning (PyTorch) para identificar anomalias no tráfego de produção, e os bugs de produção chegam ao time antes de o cliente ligar para o suporte.",
+      },
+      b4: {
+        en: "Integrated payment terminals, WhatsApp document sending and digital prescription signing into the product, and launched a public site that validates digital prescriptions.",
+        pt: "Integrei terminais de pagamento, o envio de documentos por WhatsApp e a assinatura digital de receitas ao produto, e lancei um site público que valida receitas digitais.",
+      },
+      b5: {
+        en: "Built an interactive product tour system, later packaged as a React library: tours are written as plain-language steps (“Click New client”) and find each element on the live screen with no ids in the code, so anyone on the team can publish one without a developer.",
+        pt: "Criei um sistema de tours interativos, depois empacotado como biblioteca React: o tour é escrito em passos de linguagem natural (“Clique em Novo Cliente”) e localiza cada elemento na tela real, sem ids no código, então qualquer pessoa do time publica um tour sem depender de um desenvolvedor.",
+      },
+      b6: {
+        en: "Cut the main app’s build time and added error tracking with Sentry.",
+        pt: "Reduzi o tempo de build da aplicação principal e adicionei rastreamento de erros com Sentry.",
+      },
+      b7: {
+        en: "Church management SaaS of a sister company (May–Nov 2025): built the multi-tenant management dashboard and PWA from scratch (Next.js, Tailwind CSS, shadcn/ui), led its first front-end team and helped hire its developers.",
+        pt: "SaaS de gestão de igrejas de uma empresa irmã (mai–nov 2025): construí do zero o painel de gestão e o app PWA, ambos multi-tenant (Next.js, Tailwind CSS, shadcn/ui), liderei o primeiro time de front-end e participei da contratação dos desenvolvedores.",
       },
     },
     junior: {
@@ -55,117 +84,64 @@ export default {
         en: "Junior front-end developer",
         pt: "Desenvolvedor front-end júnior",
       },
+      b1: {
+        en: "Migrated the main app from React 16 in JavaScript to TypeScript and Vite.",
+        pt: "Migrei a aplicação principal de React 16 em JavaScript para TypeScript e Vite.",
+      },
+      b2: {
+        en: "Rebuilt the sales website, blog and knowledge base in Next.js for performance and SEO, campaign landing pages included.",
+        pt: "Reconstruí o site de vendas, o blog e a base de conhecimento em Next.js com foco em performance e SEO, incluindo as landing pages de campanha.",
+      },
+      b3: {
+        en: "Wrote the first PDF microservice, in Fastify, for the AdonisJS back end.",
+        pt: "Escrevi o primeiro microsserviço de PDF, em Fastify, para o back-end em AdonisJS.",
+      },
     },
     intern: {
       track: { en: "intern", pt: "estágio" },
       title: { en: "Front-end intern", pt: "Estagiário de front-end" },
-    },
-  },
-  // the work across all three roles, by area
-  groups: {
-    tools: {
-      title: { en: "Internal tools", pt: "Ferramentas internas" },
       b1: {
-        en: "Created a web app that converts the data clinics export from their previous systems into Loopvet’s import format, work that used to fall to a senior back-end engineer. Started it as a script and wrote the conversion core; a junior developer built most of the interface.",
-        pt: "Criei uma aplicação web que converte os dados exportados pelas clínicas dos sistemas anteriores para o formato de importação do Loopvet, um trabalho que antes ficava com um desenvolvedor back-end sênior. Comecei com um script e escrevi o núcleo da conversão; um desenvolvedor júnior construiu a maior parte da interface.",
-      },
-      b2: {
-        en: "Developed an audit tool for every API request stored in MongoDB: search, grouping, counts, response times, slow queries, errors and database state.",
-        pt: "Desenvolvi uma ferramenta de auditoria de todas as requisições da API salvas no MongoDB: busca, agrupamento, contagem, tempo de resposta, queries lentas, erros e estado do banco.",
-      },
-      b3: {
-        en: "Trained an open-source model (PyTorch) on those requests to flag attacks, request loops, stuck users and performance problems. It runs continuously as a Rust terminal UI on a TV and posts alerts and a morning digest to Discord, so the team fixes bugs before customers call support.",
-        pt: "Treinei um modelo open source (PyTorch) com essas requisições para identificar ataques, loops de requisição, usuários travados e problemas de performance. Roda sem parar como uma TUI em Rust numa TV e envia alertas e um resumo matinal ao Discord. Com isso, o time corrige bugs antes de o cliente ligar para o suporte.",
-      },
-      b4: {
-        en: "Shipped a sales tool that shows which leads need a call and which have not replied yet.",
-        pt: "Entreguei ao time de vendas uma ferramenta que mostra quais leads precisam de contato e quais ainda não responderam.",
-      },
-    },
-    product: {
-      title: { en: "Product (Loopvet)", pt: "Produto (Loopvet)" },
-      b1: {
-        en: "Implemented the user onboarding and an interactive product tour system, later packaged as a React library. Tours are written as steps in plain language (“Click New client”) and find each element on the live screen with no ids in the code, so anyone on the team can publish one without a developer.",
-        pt: "Implementei o onboarding e um sistema de tours interativos, depois empacotado como biblioteca React. O tour é escrito em passos de linguagem natural (“Clique em Novo Cliente”) e localiza cada elemento na tela, sem ids no código, então qualquer pessoa do time publica um tour sem depender de desenvolvedor.",
-      },
-      b2: {
-        en: "Wrote the PDF microservice in Fastify for the AdonisJS back end, then rewrote it in Rust with Typst embedded as the layout engine: a single binary that renders one document per core.",
-        pt: "Escrevi o microsserviço de PDF em Fastify para o back-end em AdonisJS e depois o reescrevi em Rust com o Typst como motor de layout: um binário único que renderiza um documento por núcleo.",
-      },
-      b3: {
-        en: "Integrated payment terminals, WhatsApp and digital signatures into the product, and launched a public site for validating digital prescriptions.",
-        pt: "Integrei terminais de pagamento, WhatsApp e assinatura digital ao produto, e lancei um site público para validação de receitas digitais.",
-      },
-      b4: {
-        en: "Rebuilt the sales website in Next.js for performance and SEO, including the landing pages for campaigns.",
-        pt: "Reconstruí em Next.js o site de vendas e as landing pages de campanhas, com foco em performance e SEO.",
-      },
-      b5: {
-        en: "Drove several refactors of legacy code, including the migration from React 16 to a modern TypeScript stack, and cut the main app’s build time.",
-        pt: "Conduzi várias refatorações de código legado, incluindo a migração de React 16 para uma stack moderna com TypeScript, e reduzi o tempo de build da aplicação principal.",
-      },
-    },
-    church: {
-      title: {
-        en: "Church management SaaS",
-        pt: "SaaS de gestão de igrejas",
-      },
-      b1: {
-        en: "Built the front end from scratch: the management dashboard and the PWA, both multi-tenant (Next.js, Tailwind CSS, shadcn/ui).",
-        pt: "Construí o front-end do zero: o painel de gestão e o app PWA, ambos multi-tenant (Next.js, Tailwind CSS, shadcn/ui).",
-      },
-      b2: {
-        en: "Led the first front-end team and helped hire its developers.",
-        pt: "Liderei o primeiro time de front-end e participei da contratação dos desenvolvedores.",
+        en: "Built the development team’s internal task manager in React and Firebase.",
+        pt: "Construí o gerenciador de tarefas interno do time de desenvolvimento em React e Firebase.",
       },
     },
   },
-  open: {
+  projects: {
+    axopromo: {
+      en: "the day’s supermarket deals in Jaú in one feed, each discount checked against that product’s own price history. Python crawlers on a daily Railway cron, Next.js on Vercel, PostgreSQL with Drizzle ORM.",
+      pt: "as promoções do dia nos mercados de Jaú num feed só, cada desconto comparado com o histórico de preço do próprio produto. Crawlers em Python num cron diário no Railway, Next.js na Vercel, PostgreSQL com Drizzle ORM.",
+    },
+    wrapped: {
+      en: "anyone’s year on GitHub played as a story built from their own contribution squares, with a poster of each screen and a video of the year made in the browser. Next.js, GitHub GraphQL API, GitHub OAuth (Better Auth), three.js and Rapier physics, video encoded in a Web Worker, in English and Portuguese.",
+      pt: "o ano de qualquer pessoa no GitHub contado como uma história feita dos próprios quadradinhos de contribuição, com um pôster de cada tela e um vídeo do ano feitos no navegador. Next.js, API GraphQL do GitHub, login com GitHub OAuth (Better Auth), three.js e física com Rapier, vídeo codificado num Web Worker, em português e inglês.",
+    },
     deskline: {
-      en: "remote desktop with no server to run, in Rust (egui, iroh). Connects with a code and an accept prompt, and supports file transfer, sound, chat and up to 4K at 240 fps with GPU encoding. Made to replace AnyDesk when helping family and friends.",
-      pt: "acesso remoto sem servidor para rodar, em Rust (egui, iroh). Conecta com um código e um pedido de aceite, e tem transferência de arquivos, som, chat e até 4K a 240 fps com encode na GPU. Criado para substituir o AnyDesk ao ajudar família e amigos.",
+      en: "remote desktop with no server to run, in Rust (egui, iroh). Connects with a code and an accept prompt, with file transfer, sound, chat, up to 4K at 240\u00a0fps with GPU encoding, screen reader support and a Windows service for the sign-in screen. Made to replace AnyDesk when helping family and friends.",
+      pt: "acesso remoto sem servidor para rodar, em Rust (egui, iroh). Conecta com um código e um pedido de aceite, com transferência de arquivos, som, chat, até 4K a 240\u00a0fps com encode na GPU, suporte a leitor de tela e um serviço do Windows para a tela de login. Criado para substituir o AnyDesk ao ajudar família e amigos.",
     },
     sightline: {
-      en: "screen sharing as a link, live in the browser with sound. React and WebRTC, signalled over public Nostr relays: a static site with no server in the middle.",
-      pt: "compartilhamento de tela por link, ao vivo no navegador e com som. React e WebRTC, com sinalização por relays públicos do Nostr: um site estático, sem servidor no meio.",
+      en: "screen sharing as a link, live in the browser with sound. React and WebRTC, with peers meeting over public Nostr relays: a static site with no server in the middle.",
+      pt: "compartilhamento de tela por link, ao vivo no navegador e com som. React e WebRTC, com os peers se encontrando por relays públicos do Nostr: um site estático, sem servidor no meio.",
+    },
+    slideline: {
+      en: "any deck full screen in the browser (.pptx, PDF, Markdown, HTML, images), as an installable PWA that works offline, with the phone as the remote over WebRTC through a QR code.",
+      pt: "qualquer apresentação em tela cheia no navegador (.pptx, PDF, Markdown, HTML, imagens), num PWA instalável que funciona offline, com o celular de passador por WebRTC a partir de um QR code.",
     },
     hostline: {
-      en: "localhost shared as a link. A Rust CLI prints a link and a QR code, and the visitor’s browser loads the port directly from the host’s machine over a WebRTC data channel, hot reload included.",
-      pt: "compartilhamento do localhost por link. Uma CLI em Rust gera um link e um QR code, e o navegador de quem abre carrega a porta direto da máquina de quem compartilha, por um data channel WebRTC, com hot reload.",
+      en: "localhost shared as a link. A Rust CLI, also on npm, prints a link and a QR code; a service worker in the visitor’s browser loads the port from the host’s machine over a WebRTC data channel, hot reload included.",
+      pt: "o localhost compartilhado por link. Uma CLI em Rust, também no npm, gera um link e um QR code; um service worker no navegador de quem abre carrega a porta da máquina de quem compartilha por um data channel WebRTC, com hot reload.",
     },
     partyline: {
-      en: "party game show in the terminal, in Rust (ratatui, iroh). Players join a room by invite code over the LAN or the internet.",
-      pt: "game show no terminal para jogar com os amigos, em Rust (ratatui, iroh). Os jogadores entram numa sala por código de convite, na rede local ou pela internet.",
+      en: "a party game show in the terminal, in Rust (ratatui, iroh), joined by invite code over the LAN or the internet.",
+      pt: "game show no terminal para jogar com os amigos, em Rust (ratatui, iroh), com entrada por código de convite na rede local ou pela internet.",
     },
     echo: {
-      en: "note-taking app that picks out deadlines, tasks and recurring words from each line. Real Postgres, compiled to WebAssembly, runs in the browser, and no feature requires an AI API key.",
-      pt: "app de notas que identifica prazos, tarefas e palavras recorrentes em cada linha. Postgres de verdade, compilado para WebAssembly, roda no navegador, e nenhum recurso exige chave de API de IA.",
+      en: "notes on real PostgreSQL compiled to WebAssembly in the browser, that pick out deadlines, tasks and recurring words from each line.",
+      pt: "notas com PostgreSQL de verdade compilado para WebAssembly no navegador, que acham prazos, tarefas e palavras recorrentes em cada linha.",
     },
     betterIntl: {
       en: "typed, file-based i18n for Next.js, used by this site in English and Portuguese.",
       pt: "i18n tipado e baseado em arquivos para Next.js, usado por este site em inglês e português.",
-    },
-  },
-  projects: {
-    comms: {
-      title: {
-        en: "Multi-tenant communication ERP",
-        pt: "ERP de comunicação multi-tenant",
-      },
-      text: {
-        en: "front-end architecture in Next.js, with tenant-level data isolation and caching.",
-        pt: "arquitetura do front-end em Next.js, com cache e dados isolados por tenant.",
-      },
-    },
-    academic: {
-      title: {
-        en: "Academic ERP for Unoeste University",
-        pt: "ERP acadêmico para a Unoeste",
-      },
-      text: {
-        en: "full-stack app with Next.js, Drizzle ORM and PostgreSQL.",
-        pt: "aplicação full-stack com Next.js, Drizzle ORM e PostgreSQL.",
-      },
     },
   },
   skills: {
@@ -176,40 +152,50 @@ export default {
     },
     front: { en: "Front end", pt: "Front-end" },
     frontList: {
-      en: "React, Next.js, Vite, Tailwind CSS, shadcn/ui, Base UI, PWAs",
-      pt: "React, Next.js, Vite, Tailwind CSS, shadcn/ui, Base UI, PWA",
+      en: "React, Next.js, Vite, Tailwind CSS, shadcn/ui, Base UI, PWAs, accessibility",
+      pt: "React, Next.js, Vite, Tailwind CSS, shadcn/ui, Base UI, PWA, acessibilidade",
     },
     back: { en: "Back end", pt: "Back-end" },
     backList: {
-      en: "Node.js, AdonisJS, Fastify, REST APIs",
-      pt: "Node.js, AdonisJS, Fastify, APIs REST",
+      en: "Node.js, AdonisJS, Fastify, REST APIs, GraphQL, OAuth",
+      pt: "Node.js, AdonisJS, Fastify, APIs REST, GraphQL, OAuth",
     },
     data: { en: "Data", pt: "Dados" },
     dataList: {
       en: "PostgreSQL, MongoDB, Drizzle ORM",
       pt: "PostgreSQL, MongoDB, Drizzle ORM",
     },
+    infra: { en: "Infrastructure", pt: "Infraestrutura" },
+    infraList: {
+      en: "Docker, Vercel, Railway, GitHub Actions (CI/CD), Sentry",
+      pt: "Docker, Vercel, Railway, GitHub Actions (CI/CD), Sentry",
+    },
+    web: { en: "Web platform", pt: "Plataforma web" },
+    webList: {
+      en: "WebRTC, WebGL (three.js), Web Workers, Service Workers, WebAssembly",
+      pt: "WebRTC, WebGL (three.js), Web Workers, Service Workers, WebAssembly",
+    },
     native: { en: "Native and networking", pt: "Nativo e redes" },
     nativeList: {
-      en: "Rust (egui, ratatui), WebRTC, peer-to-peer (iroh, Nostr), Typst",
-      pt: "Rust (egui, ratatui), WebRTC, peer-to-peer (iroh, Nostr), Typst",
+      en: "Rust (egui, ratatui), peer-to-peer (iroh, Nostr), Typst",
+      pt: "Rust (egui, ratatui), peer-to-peer (iroh, Nostr), Typst",
     },
     ai: { en: "AI", pt: "IA" },
     aiList: {
-      en: "LLM features in production, training open-source models (PyTorch)",
-      pt: "funcionalidades com LLM em produção, treino de modelos open source (PyTorch)",
+      en: "model training (PyTorch), AI-assisted development (Claude Code, Cursor)",
+      pt: "treino de modelos (PyTorch), desenvolvimento assistido por IA (Claude Code, Cursor)",
     },
-    other: { en: "Other", pt: "Outros" },
-    otherList: {
-      en: "multi-tenant architecture, observability, performance, CI/CD, Git, Bun",
-      pt: "arquitetura multi-tenant, observabilidade, performance, CI/CD, Git, Bun",
+    practices: { en: "Practices", pt: "Práticas" },
+    practicesList: {
+      en: "automated tests (Bun), multi-tenant architecture, observability, performance, Git",
+      pt: "testes automatizados (Bun), arquitetura multi-tenant, observabilidade, performance, Git",
     },
   },
   education: {
     track: { en: "fatec", pt: "fatec" },
     title: {
-      en: "Internet Systems Technology",
-      pt: "Sistemas para Internet",
+      en: "Technologist degree in Internet Systems (3-year undergraduate program)",
+      pt: "Tecnólogo em Sistemas para Internet",
     },
     school: {
       en: "Fatec Jahu (Jahu College of Technology)",
@@ -217,12 +203,7 @@ export default {
     },
   },
   languages: {
-    en: "Portuguese (native), English (fluent)",
-    pt: "Português (nativo), inglês (fluente)",
-  },
-  // Printed only, for applicant tracking systems that read the PDF.
-  keywords: {
-    en: "Keywords: Full-stack engineer, product engineer, software engineer, front-end engineer, React, Next.js, TypeScript, JavaScript, Node.js, Rust, Python, PostgreSQL, MongoDB, REST API, AdonisJS, Fastify, SaaS, multi-tenant, PWA, WebRTC, peer-to-peer, PDF generation, Typst, performance optimization, observability, LLM, AI, PyTorch, internal tools, data migration, payments integration, onboarding, refactoring, open source, Tailwind CSS, CI/CD, team leadership, hiring",
-    pt: "Palavras-chave: Desenvolvedor full-stack, engenheiro de software, desenvolvedor front-end, React, Next.js, TypeScript, JavaScript, Node.js, Rust, Python, PostgreSQL, MongoDB, API REST, AdonisJS, Fastify, SaaS, multi-tenant, PWA, WebRTC, peer-to-peer, geração de PDF, Typst, performance, observabilidade, LLM, IA, PyTorch, ferramentas internas, migração de dados, integração de pagamentos, onboarding, refatoração, open source, Tailwind CSS, CI/CD, liderança técnica, contratação",
+    en: "Portuguese (native), English (professional working proficiency)",
+    pt: "Português (nativo), inglês (profissional)",
   },
 };

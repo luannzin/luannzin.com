@@ -1416,8 +1416,8 @@ html[data-reveal]::view-transition-new(root) {
 /* The CV on paper (app/cv/page.tsx): Ctrl+P or its Print button turns the
    page into the CV itself, black ink on an A4 sheet that applicant tracking
    systems can read. The site's chrome, the controls and the timeline
-   ([data-screen]) stay on screen; the keywords and the profiles' addresses
-   ([data-paper]) only print.
+   ([data-screen]) stay on screen; the profiles' addresses ([data-paper]) only
+   print.
    Paper has its own type: a larger name, ruled uppercase section heads.
    Unlayered on purpose: its tokens must beat `.dark`'s. */
 @page {
@@ -1498,7 +1498,7 @@ html[data-reveal]::view-transition-new(root) {
     & .cv .entry > div:first-child {
       break-after: avoid;
     }
-    & .cv .prose :is(h3, h4) {
+    & .cv .prose h3 {
       font-weight: 600;
       break-after: avoid;
     }
@@ -1509,12 +1509,9 @@ html[data-reveal]::view-transition-new(root) {
     & .cv li {
       break-inside: avoid;
     }
+    /* tighter than on screen, so the CV fits two sheets */
     & .cv .prose li + li {
       margin-top: 0.3rem;
-    }
-    /* tighter than on screen, so the CV fits two sheets */
-    & .cv .entry > div:has(> h4) {
-      margin-top: 0.75rem;
     }
     & .cv dl > div {
       margin-block: 0;
@@ -1526,13 +1523,6 @@ html[data-reveal]::view-transition-new(root) {
     }
     & .cv [data-paper-url]::after {
       content: " (" attr(data-paper-url) ")";
-    }
-    & .cv p[data-paper] {
-      margin-top: 1.25rem;
-      padding-top: 0.5rem;
-      border-top: 1px solid #999;
-      color: #444;
-      font-size: 0.8rem;
     }
   }
 }
